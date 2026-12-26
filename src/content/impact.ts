@@ -71,11 +71,11 @@ export const caseStudies: CaseStudy[] = [
     employer: "LightMetrics",
     period: "March 2026 to present",
     figure: "3",
-    figureLabel: "sales engineers mentored",
+    figureLabel: "sales engineers I’m mentoring",
     context: "Sales engineering capability at LightMetrics.",
     lever: [
       "A 6-day enablement programme for sales engineers, which I designed and delivered.",
-      "Mentoring for all three sales engineers in India.",
+      "Ongoing mentoring for all three sales engineers in India, with training every quarter.",
     ],
     outcome: "I run active training sessions and help the team past blockers every day.",
   },
