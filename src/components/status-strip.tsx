@@ -42,7 +42,7 @@ export function StatusStrip() {
   const second = useSecond();
 
   return (
-    <div className="label flex flex-col gap-x-8 gap-y-2 text-ink-2 md:flex-row md:items-center">
+    <div className="label flex flex-col gap-x-8 gap-y-2 text-ink-2 md:flex-row md:flex-wrap md:items-center md:whitespace-nowrap">
       <p className="flex items-center gap-3">
         <span aria-hidden className="size-1.5 rounded-full bg-accent" />
         Bengaluru / ANZ &amp; Global
@@ -60,7 +60,7 @@ export function StatusStrip() {
           );
         })}
       </dl>
-      <p>Working Australian hours</p>
+      <p>Desk in Bengaluru, alarm set to Sydney</p>
     </div>
   );
 }
