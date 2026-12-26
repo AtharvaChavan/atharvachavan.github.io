@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 export function Footer() {
   return (
     <footer className="border-t border-line">
-      <div className="page-margin flex flex-col gap-x-8 gap-y-2 py-8 text-sm text-ink-2 md:flex-row md:items-center md:justify-between">
+      <div className="page-margin py-8 text-sm text-ink-2">
         <p>
           {site.name}, founder of{" "}
           <a
@@ -15,7 +15,6 @@ export function Footer() {
             BrainMetron
           </a>
         </p>
-        <p>Set in Instrument Serif, Inter and Geist Mono. Built with Next.js.</p>
       </div>
     </footer>
   );
