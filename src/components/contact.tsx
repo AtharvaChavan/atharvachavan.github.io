@@ -13,7 +13,7 @@ export function Contact() {
   const { copyState, copyLabel, copyStatus, copyEmail } = useCopyEmail();
 
   return (
-    <Section id="contact" index="04" label="Contact" title="For executive conversations, advisory and speaking.">
+    <Section id="contact" index="03" label="Contact" title="For executive conversations, advisory and speaking.">
       <div className="mt-12 grid gap-x-6 md:grid-cols-12">
         <div className="md:col-span-9 md:col-start-4">
           <a

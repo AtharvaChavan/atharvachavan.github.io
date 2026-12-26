@@ -14,7 +14,6 @@ export const site = {
 export const sections = [
   { id: "impact", label: "Impact" },
   { id: "architecture", label: "Architecture" },
-  { id: "writing", label: "Writing" },
   { id: "contact", label: "Contact" },
 ] as const;
 

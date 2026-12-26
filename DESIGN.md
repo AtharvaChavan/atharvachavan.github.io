@@ -159,14 +159,13 @@ A sparse grid of coordinate ticks behind the hero, as if a road-facing camera we
 
 | Component | Behaviour |
 | --- | --- |
-| Navigation | Wordmark, four links and a `⌘K` control. Hairline appears after 80px of scroll. Shows `Ctrl K` outside Apple devices. |
+| Navigation | Wordmark, three links and a `⌘K` control. Hairline appears after 80px of scroll. Shows `Ctrl K` outside Apple devices. |
 | Command palette | Jump to section, copy email, open LinkedIn or GitHub, change theme, change motion. Fully usable by keyboard. |
 | Status strip | Mono text with location, and local time in both `Asia/Kolkata` and `Australia/Sydney`, to show Australian working hours. Times render after load, to avoid a server mismatch. |
 | Metrics ribbon | Three or four figures divided by hairlines. Each has a source line naming employer and period. |
 | Case study row | Full-width row: index, title, employer, headline outcome. Opens the drawer. |
 | Case study drawer | Context, lever, outcome. Has its own link, traps focus, closes with Escape and returns focus to the row. |
 | Architecture diagram | Five layers in SVG with real text. Selecting a layer shows the technical question, the proof and the person it convinces. |
-| Dispatch list | Date, title, reading time. Drafts carry a visible `[DRAFT]` label. |
 | Copy email | Label changes to "Copied" for two seconds and is announced to screen readers. |
 
 `shadcn/ui` supplies the base for the palette (`cmdk`) and the drawer. From 21st.dev, at most two or three primitives, restyled to these tokens. No full sections are pasted in.
@@ -210,7 +209,7 @@ Icons: `lucide-react` at 1.5px stroke, 16 or 20px, or custom SVG at the same wei
 
 ## 11. Stack
 
-Next.js (App Router, TypeScript, `src/`), Tailwind CSS v4, `shadcn/ui`, `motion`, `lenis`, `gsap`, `lucide-react`, `@next/mdx`.
+Next.js (App Router, TypeScript, `src/`), Tailwind CSS v4, `shadcn/ui`, `motion`, `lenis`, `gsap`, `lucide-react`.
 
 The site is exported as static files (`output: 'export'`), so it can stay on GitHub Pages at the same address. That rules out server features such as API routes and on-demand image resizing, and this design needs neither.
 
