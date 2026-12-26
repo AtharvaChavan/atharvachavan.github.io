@@ -179,17 +179,131 @@
   }
 }
 
-/* The scroll-driven explorer needs width, script and motion. Everyone else gets the list. */
-.layer-explorer {
+/* Fleet AI layers. Closed until opened; closing is one quick move, opening is a sequence. */
+.layers-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 360ms var(--ease-in-out),
+    visibility 0s 360ms;
+}
+
+.layers[data-open="true"] .layers-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 380ms var(--ease-out);
+}
+
+.layers-plus,
+.layers-icon-plate {
+  transition: transform 520ms var(--ease-out);
+}
+
+.layers[data-open="true"] .layers-plus {
+  transform: rotate(45deg);
+}
+
+.layers-icon-plate {
+  transform: translateY(calc(var(--step) * 2px));
+}
+
+.layers[data-open="true"] .layers-icon-plate,
+button:hover > svg > .layers-icon-plate {
+  transform: translateY(calc(var(--step) * 6px));
+}
+
+.layers-plate {
+  transform: translateY(var(--stacked));
+  transition: transform 300ms var(--ease-in-out);
+}
+
+.layers[data-open="true"] .layers-plate {
+  transform: none;
+  transition: transform 1000ms var(--ease-out) calc(400ms + var(--i) * 60ms);
+}
+
+.layers-signal {
+  stroke-dashoffset: var(--length);
+}
+
+.layers[data-open="true"] .layers-signal {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1000ms linear 1150ms;
+}
+
+.layers-dot {
+  opacity: 0;
+}
+
+.layers[data-open="true"] .layers-dot {
+  opacity: 1;
+  transition: opacity 160ms linear calc(1150ms + var(--i) * 250ms);
+}
+
+.layers-rail {
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.layers[data-open="true"] .layers-rail {
+  transform: none;
+  transition: transform 1600ms var(--ease-in-out) 200ms;
+}
+
+.layers-item {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.layers[data-open="true"] .layers-item {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 520ms var(--ease-out) calc(200ms + var(--i) * 140ms),
+    transform 520ms var(--ease-out) calc(200ms + var(--i) * 140ms);
+}
+
+.layers-diagram {
   display: none;
 }
 
-@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  html:not([data-motion="off"]) .layer-explorer {
-    display: block;
+@media (min-width: 1024px) and (scripting: enabled) {
+  .layers-diagram {
+    display: grid;
   }
 
-  html:not([data-motion="off"]) .layer-list {
+  .layers-list {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layers,
+  .layers * {
+    transition: none !important;
+  }
+}
+
+[data-motion="off"] .layers,
+[data-motion="off"] .layers * {
+  transition: none !important;
+}
+
+/* Without script nothing can open the panel, so it starts open. */
+@media (scripting: none) {
+  .layers-panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  .layers-rail,
+  .layers-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  .layers-plus {
     display: none;
   }
 }

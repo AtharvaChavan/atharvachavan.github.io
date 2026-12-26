@@ -120,7 +120,7 @@ Motion explains where something came from or confirms that something happened.
 
 ### Rules
 
-- Animate `transform` and `opacity` only. The hero canvas and the diagram's line drawing are the two exceptions.
+- Animate `transform` and `opacity` only. The exceptions are the hero canvas, the diagram's line drawing and the height of the fleet AI panel.
 - One entrance per section, on the section heading. Paragraphs do not animate.
 - Entrances travel 16px at most and play once.
 - Hover responses start within 100ms.
@@ -132,15 +132,14 @@ Motion explains where something came from or confirms that something happened.
 | --- | --- | --- |
 | `motion` | Interface state, `layoutId` markers in the navigation and layer list, case study drawer, press feedback | Default choice |
 | `lenis` | Weighted scrolling on pointer devices | Off for touch and reduced motion. Paused while the drawer or palette is open. |
-| `gsap` ScrollTrigger | The pinned Architecture section | That section only, loaded when it approaches |
 
 ### Reduced motion
 
 When the system asks for reduced motion, or the visitor turns motion off in the palette:
 
-- Lenis and ScrollTrigger do not start. Scrolling is native.
+- Lenis does not start. Scrolling is native.
 - The hero shows one still frame.
-- The Architecture section becomes a stepped list, with the same content.
+- The fleet AI layers open and close at once, without the opening sequence.
 - Transitions become opacity fades of 120ms or less.
 
 ## 6. Signature visual: the edge-vision field
@@ -165,7 +164,7 @@ A sparse grid of coordinate ticks behind the hero, as if a road-facing camera we
 | Metrics ribbon | Three or four figures divided by hairlines. Each has a source line naming employer and period. |
 | Case study row | Full-width row: index, title, employer, headline outcome. Opens the drawer. |
 | Case study drawer | Context, lever, outcome. Has its own link, traps focus, closes with Escape and returns focus to the row. |
-| Architecture diagram | Five layers in SVG with real text. Selecting a layer shows the technical question, the proof and the person it convinces. |
+| Architecture diagram | Closed by default behind one full-width row. Opening it separates the stacked layers, then runs the signal through them. Five layers in SVG with real text. Selecting a layer shows the technical question, the proof and the person it convinces. |
 | Copy email | Label changes to "Copied" for two seconds and is announced to screen readers. |
 
 `shadcn/ui` supplies the base for the palette (`cmdk`) and the drawer. From 21st.dev, at most two or three primitives, restyled to these tokens. No full sections are pasted in.
@@ -209,7 +208,7 @@ Icons: `lucide-react` at 1.5px stroke, 16 or 20px, or custom SVG at the same wei
 
 ## 11. Stack
 
-Next.js (App Router, TypeScript, `src/`), Tailwind CSS v4, `shadcn/ui`, `motion`, `lenis`, `gsap`, `lucide-react`.
+Next.js (App Router, TypeScript, `src/`), Tailwind CSS v4, `shadcn/ui`, `motion`, `lenis`, `lucide-react`.
 
 The site is exported as static files (`output: 'export'`), so it can stay on GitHub Pages at the same address. That rules out server features such as API routes and on-demand image resizing, and this design needs neither.
 

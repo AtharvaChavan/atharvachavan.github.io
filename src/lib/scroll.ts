@@ -16,7 +16,7 @@ export function pauseScroll(paused: boolean) {
 
 export function scrollToPosition(top: number) {
   if (lenis) lenis.scrollTo(top, travel);
-  else window.scrollTo({ top });
+  else window.scrollTo({ top, behavior: "smooth" });
 }
 
 /** Scrolls to a section and moves keyboard focus to it. Returns false when it is not on this page. */
