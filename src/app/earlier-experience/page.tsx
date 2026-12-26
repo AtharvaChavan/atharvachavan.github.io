@@ -76,10 +76,7 @@ const skills = [
 ];
 
 const contacts = [
-  { label: "+91 72766 51590", href: "tel:+917276651590" },
-  { label: "WhatsApp", href: "https://wa.me/917276651590" },
   { label: "Telegram", href: "https://t.me/BrainMetron/" },
-  { label: "Atharva.chavan.official@gmail.com", href: "mailto:Atharva.chavan.official@gmail.com" },
   { label: "Facebook", href: "https://www.facebook.com/AtharvaChavan4u" },
   { label: "Instagram", href: "https://www.instagram.com/atharva.chavan.official" },
   { label: "X (Twitter)", href: "https://twitter.com/Atharvachavan4u" },

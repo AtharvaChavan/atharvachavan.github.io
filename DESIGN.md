@@ -2,7 +2,7 @@
 
 Design system for the personal portfolio of Atharva Chavan. One site, one page, no reusable templates.
 
-Status: approved on 26 December 2026. Phases 2 and 3 (all sections) are built.
+Status: approved on 26 December 2026. All four phases are done.
 
 ## 1. Direction
 

@@ -35,6 +35,7 @@ export const metadata: Metadata = {
     description: site.description,
     locale: "en_AU",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
