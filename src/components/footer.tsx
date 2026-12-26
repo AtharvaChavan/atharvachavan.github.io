@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="border-t border-line">
       <div className="page-margin py-8 text-sm text-ink-2">
         <p>
-          {site.name}, founder of{" "}
+          {site.name} ({site.initials}), founder of{" "}
           <a
             href="https://brainmetron.com"
             target="_blank"

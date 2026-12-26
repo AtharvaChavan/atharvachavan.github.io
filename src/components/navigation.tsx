@@ -69,8 +69,10 @@ export function Navigation() {
       }`}
     >
       <nav aria-label="Main" className="page-margin flex h-16 items-center justify-between">
-        <Link href="/" className="flex min-h-11 items-center font-display text-xl tracking-[-0.01em]">
-          {site.name}
+        <Link href="/" className="group flex min-h-11 items-center whitespace-nowrap font-display text-xl tracking-[-0.01em]">
+          <span className="text-2xl leading-none">{site.initials}</span>
+          <span aria-hidden className="mx-3 h-5 w-px bg-line-strong" />
+          <span className="text-ink-2 transition-colors duration-140 group-hover:text-ink">{site.name}</span>
         </Link>
 
         <div className="flex items-center gap-8">

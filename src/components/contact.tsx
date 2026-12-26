@@ -16,6 +16,7 @@ export function Contact() {
     <Section id="contact" index="03" label="Contact" title="For executive conversations, advisory and speaking.">
       <div className="mt-12 grid gap-x-6 md:grid-cols-12">
         <div className="md:col-span-9 md:col-start-4">
+          <p className="mb-6 text-lead text-ink-2">My Australian clients call me {site.initials}. You can too.</p>
           <a
             href={`mailto:${site.email}`}
             className="inline-flex min-h-11 items-center break-all text-lead underline decoration-line-strong underline-offset-8 transition-colors duration-140 hover:decoration-ink"
