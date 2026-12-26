@@ -2,7 +2,7 @@
 
 Design system for the personal portfolio of Atharva Chavan. One site, one page, no reusable templates.
 
-Status: approved on 26 December 2026. Phase 2 (foundation, navigation, command palette, hero) is built.
+Status: approved on 26 December 2026. Phases 2 and 3 (all sections) are built.
 
 ## 1. Direction
 
@@ -116,7 +116,7 @@ Motion explains where something came from or confirms that something happened.
 | `slow` | 520ms | Drawer, section entrance |
 | `hero` | 900ms | Hero headline, once per visit |
 | `spring-ui` | stiffness 420, damping 36, mass 0.8 | Navigation marker, buttons |
-| `spring-panel` | stiffness 260, damping 32, mass 1 | Case study shared element |
+| `spring-panel` | stiffness 260, damping 32, mass 1 | Case study drawer |
 
 ### Rules
 
@@ -130,7 +130,7 @@ Motion explains where something came from or confirms that something happened.
 
 | Library | Job | Limit |
 | --- | --- | --- |
-| `motion` | Interface state, `layoutId` transition from case study row to drawer, press feedback | Default choice |
+| `motion` | Interface state, `layoutId` markers in the navigation and layer list, case study drawer, press feedback | Default choice |
 | `lenis` | Weighted scrolling on pointer devices | Off for touch and reduced motion. Paused while the drawer or palette is open. |
 | `gsap` ScrollTrigger | The pinned Architecture section | That section only, loaded when it approaches |
 

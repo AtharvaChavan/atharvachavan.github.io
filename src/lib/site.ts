@@ -1,7 +1,9 @@
 export const site = {
   name: "Atharva Chavan",
+  role: "Head of Sales Engineering, ANZ",
+  employer: "LightMetrics",
   url: "https://atharvachavan.github.io",
-  title: "Atharva Chavan | Technical pre-sales for fleet AI, ANZ",
+  title: "Atharva Chavan | Head of Sales Engineering, ANZ",
   description:
     "I lead technical pre-sales for ANZ at LightMetrics, taking video telematics and fleet safety AI from first demo to onboarded customer.",
   email: "Atharvachavan1@gmail.com",

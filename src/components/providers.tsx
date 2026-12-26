@@ -3,7 +3,7 @@
 import { LazyMotion, MotionConfig } from "motion/react";
 import { useEffect } from "react";
 import { useReducedMotion } from "@/lib/preferences";
-import { setLenis } from "@/lib/scroll";
+import { setLenis, travel } from "@/lib/scroll";
 
 const loadFeatures = () => import("@/lib/motion-features").then((mod) => mod.default);
 
@@ -30,7 +30,7 @@ function SmoothScroll({ enabled }: { enabled: boolean }) {
 
     void import("lenis").then(({ default: Lenis }) => {
       if (cancelled) return;
-      const lenis = new Lenis({ autoRaf: true, lerp: 0.12, anchors: true });
+      const lenis = new Lenis({ autoRaf: true, lerp: 0.12, anchors: travel });
       setLenis(lenis);
       destroy = () => {
         lenis.destroy();

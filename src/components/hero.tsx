@@ -1,4 +1,5 @@
 import { EdgeField } from "./edge-field";
+import { site } from "@/lib/site";
 import { StatusStrip } from "./status-strip";
 
 export function Hero() {
@@ -7,6 +8,9 @@ export function Hero() {
       <EdgeField />
 
       <div className="page-margin pointer-events-none relative flex flex-1 flex-col justify-center pb-16 pt-32">
+        <p data-quiet className="label pointer-events-auto mb-8 w-fit bg-bg text-ink-2">
+          {site.role} / {site.employer}
+        </p>
         <h1
           id="hero-title"
           data-quiet

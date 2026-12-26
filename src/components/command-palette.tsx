@@ -3,7 +3,8 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Command } from "cmdk";
 import { ArrowRight, ArrowUpRight, Check, Contrast, Copy, Waves } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
 import {
   setMotionOff,
   setTheme,
@@ -12,15 +13,17 @@ import {
   useTheme,
 } from "@/lib/preferences";
 import { goToSection, pauseScroll } from "@/lib/scroll";
+import { useCopyEmail } from "@/lib/use-copy-email";
 import { sections, site } from "@/lib/site";
 
 type Props = { open: boolean; onOpenChange: (open: boolean) => void };
 
 export function CommandPalette({ open, onOpenChange }: Props) {
+  const router = useRouter();
   const theme = useTheme();
   const motionOff = useMotionOff();
   const systemReduced = useSystemReducedMotion();
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const { copyState, copyLabel, copyStatus, copyEmail } = useCopyEmail();
   const destination = useRef<string | null>(null);
   const opener = useRef<Element | null>(null);
 
@@ -28,27 +31,10 @@ export function CommandPalette({ open, onOpenChange }: Props) {
     pauseScroll(open);
   }, [open]);
 
-  useEffect(() => {
-    if (copyState === "idle") return;
-    const timer = setTimeout(() => setCopyState("idle"), 2000);
-    return () => clearTimeout(timer);
-  }, [copyState]);
-
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(site.email);
-      setCopyState("copied");
-    } catch {
-      setCopyState("failed");
-    }
-  }
-
   function openLink(url: string) {
     window.open(url, "_blank", "noopener,noreferrer");
     onOpenChange(false);
   }
-
-  const copyLabel = { idle: "Copy email", copied: "Copied", failed: "Could not copy" }[copyState];
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -66,7 +52,7 @@ export function CommandPalette({ open, onOpenChange }: Props) {
               return;
             }
             pauseScroll(false);
-            goToSection(destination.current);
+            if (!goToSection(destination.current)) router.push(`/#${destination.current}`);
             destination.current = null;
           }}
           className="panel-motion fixed inset-x-4 top-[12vh] z-50 mx-auto max-w-xl overflow-hidden rounded-[6px] border border-line-strong bg-surface shadow-[0_24px_64px_rgb(0_0_0/0.4)]"
@@ -133,7 +119,7 @@ export function CommandPalette({ open, onOpenChange }: Props) {
             </Command.List>
           </Command>
           <p role="status" className="sr-only">
-            {copyState === "idle" ? "" : copyState === "copied" ? "Email address copied" : copyLabel}
+            {copyStatus}
           </p>
         </Dialog.Content>
       </Dialog.Portal>

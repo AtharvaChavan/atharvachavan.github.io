@@ -1,6 +1,8 @@
 "use client";
 
 import * as m from "motion/react-m";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { setCommandMenuOpen } from "@/lib/command-menu-store";
 import { sections, site, type SectionId } from "@/lib/site";
@@ -26,7 +28,7 @@ function useScrolled() {
   );
 }
 
-function useCurrentSection() {
+function useCurrentSection(pathname: string) {
   const [current, setCurrent] = useState<SectionId | null>(null);
 
   useEffect(() => {
@@ -46,8 +48,11 @@ function useCurrentSection() {
       const element = document.getElementById(id);
       if (element) observer.observe(element);
     }
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      observer.disconnect();
+      setCurrent(null);
+    };
+  }, [pathname]);
 
   return current;
 }
@@ -55,7 +60,7 @@ function useCurrentSection() {
 export function Navigation() {
   const shortcut = useShortcutLabel();
   const scrolled = useScrolled();
-  const current = useCurrentSection();
+  const current = useCurrentSection(usePathname());
 
   return (
     <header
@@ -64,23 +69,23 @@ export function Navigation() {
       }`}
     >
       <nav aria-label="Main" className="page-margin flex h-16 items-center justify-between">
-        <a href="#main" className="flex min-h-11 items-center font-display text-xl tracking-[-0.01em]">
+        <Link href="/" className="flex min-h-11 items-center font-display text-xl tracking-[-0.01em]">
           {site.name}
-        </a>
+        </Link>
 
         <div className="flex items-center gap-8">
           <ul className="hidden items-center gap-8 md:flex">
             {sections.map((section) => (
               <li key={section.id} className="relative">
-                <a
-                  href={`#${section.id}`}
+                <Link
+                  href={`/#${section.id}`}
                   aria-current={current === section.id ? "location" : undefined}
                   className={`flex min-h-11 items-center text-sm transition-colors duration-140 hover:text-ink ${
                     current === section.id ? "text-ink" : "text-ink-2"
                   }`}
                 >
                   {section.label}
-                </a>
+                </Link>
                 {current === section.id ? (
                   <m.span
                     layoutId="nav-marker"

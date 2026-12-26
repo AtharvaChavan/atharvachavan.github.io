@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Instrument_Serif, Inter } from "next/font/google";
 import { CommandMenu } from "@/components/command-menu";
+import { Footer } from "@/components/footer";
 import { Navigation } from "@/components/navigation";
 import { Providers } from "@/components/providers";
 import { preferencesScript } from "@/lib/preferences-script";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <Navigation />
           {children}
+          <Footer />
           <CommandMenu />
         </Providers>
       </body>
